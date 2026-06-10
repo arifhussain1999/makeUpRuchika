@@ -1,0 +1,1061 @@
+/* 
+================================================================
+LUXURY MAKEUP BRAND WEBSITE — CORE STYLE SHEET
+Aesthetic: Elegant, Feminine, Luxury, Glassmorphic
+Inspire: kanikachanda.com
+================================================================
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:ital,wght@0,100..900;1,100..900&display=swap');
+
+:root {
+  /* Color Palette */
+  --color-beige: #F7E7E1;
+  --color-nude-pink: #E8CFC6;
+  --color-rose-gold: #C89B8B;
+  --color-gold-accent: #D8B4A0;
+  --color-cream-light: #FFF8F5;
+  --color-cream-dark: #FAF3F0;
+  --color-luxury-black: #1A1A1A;
+  --color-white: #FFFFFF;
+  --color-gray-muted: #7A7A7A;
+  --color-glass-bg: rgba(255, 248, 245, 0.75);
+  --color-glass-border: rgba(200, 155, 139, 0.25);
+  --color-glass-dark: rgba(26, 26, 26, 0.85);
+
+  /* Typography */
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Poppins', sans-serif;
+
+  /* Shadows */
+  --shadow-soft: 0 10px 30px rgba(26, 26, 26, 0.05);
+  --shadow-premium: 0 20px 50px rgba(200, 155, 139, 0.15);
+  --shadow-glass: 0 8px 32px 0 rgba(200, 155, 139, 0.12);
+
+  /* Transition speeds */
+  --transition-fast: 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-medium: 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  --transition-slow: 0.8s cubic-bezier(0.76, 0, 0.24, 1);
+
+  /* Cursor */
+  --cursor-size: 8px;
+  --cursor-glow-size: 40px;
+}
+
+/* ==========================================
+   Base & Reset Styles
+   ========================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: initial; /* Managed by Lenis smooth scroll */
+  overflow-x: hidden;
+  background-color: var(--color-cream-light);
+}
+
+body {
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--color-luxury-black);
+  background-color: var(--color-cream-light);
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--color-luxury-black);
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: color var(--transition-fast);
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+  font-size: inherit;
+  background: none;
+  border: none;
+  outline: none;
+}
+
+/* ==========================================
+   Scrollbar & Progress Bar
+   ========================================== */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-cream-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-rose-gold);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-luxury-black);
+}
+
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--color-nude-pink), var(--color-rose-gold), var(--color-gold-accent));
+  z-index: 10000;
+  width: 0%;
+  pointer-events: none;
+}
+
+/* ==========================================
+   Premium Custom Cursor
+   ========================================== */
+.custom-cursor {
+  width: var(--cursor-size);
+  height: var(--cursor-size);
+  background: var(--color-rose-gold);
+  border-radius: 50%;
+  position: fixed;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 99999;
+  transition: width 0.2s, height 0.2s, background-color 0.2s;
+}
+
+.custom-cursor-glow {
+  width: var(--cursor-glow-size);
+  height: var(--cursor-glow-size);
+  border: 1px solid var(--color-rose-gold);
+  border-radius: 50%;
+  position: fixed;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 99998;
+  transition: transform 0.08s ease-out, width 0.3s, height 0.3s, border-color 0.3s;
+}
+
+/* Cursor Interactive Hover States */
+.custom-cursor.hovered {
+  width: 12px;
+  height: 12px;
+  background: var(--color-luxury-black);
+}
+
+.custom-cursor-glow.hovered {
+  width: 60px;
+  height: 60px;
+  border-color: var(--color-luxury-black);
+  background: rgba(200, 155, 139, 0.1);
+}
+
+/* Hide custom cursor on mobile touch devices */
+@media (hover: none) and (pointer: coarse) {
+  .custom-cursor, .custom-cursor-glow {
+    display: none;
+  }
+}
+
+/* ==========================================
+   Global Layout Containers
+   ========================================== */
+.container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 4rem;
+}
+
+.section-padding {
+  padding: 8rem 0;
+}
+
+.flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.text-center {
+  text-align: center;
+}
+
+/* Section Header Styles */
+.section-header {
+  margin-bottom: 5rem;
+  text-align: center;
+}
+
+.section-subtitle {
+  font-family: var(--font-body);
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.25em;
+  color: var(--color-rose-gold);
+  margin-bottom: 1rem;
+  display: block;
+  font-weight: 500;
+}
+
+.section-title {
+  font-size: 3rem;
+  font-weight: 400;
+  color: var(--color-luxury-black);
+  margin-bottom: 1.5rem;
+  position: relative;
+  display: inline-block;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -0.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50px;
+  height: 1px;
+  background: var(--color-rose-gold);
+}
+
+.section-desc {
+  max-width: 600px;
+  margin: 1.5rem auto 0 auto;
+  font-size: 1rem;
+  color: var(--color-gray-muted);
+}
+
+/* ==========================================
+   Sticky Glassmorphism Navbar
+   ========================================== */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 9999;
+  transition: all var(--transition-medium);
+  border-bottom: 1px solid transparent;
+}
+
+header.scrolled {
+  background: var(--color-glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--color-glass-border);
+  box-shadow: var(--shadow-glass);
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100px;
+  padding: 0 4rem;
+  transition: height var(--transition-medium);
+}
+
+header.scrolled .nav-container {
+  height: 80px;
+}
+
+.logo-brand {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: var(--color-luxury-black);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.logo-brand span {
+  color: var(--color-rose-gold);
+  font-style: italic;
+  font-weight: 300;
+}
+
+.nav-menu {
+  display: flex;
+  gap: 3rem;
+  align-items: center;
+}
+
+.nav-item {
+  position: relative;
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.nav-link {
+  padding: 0.5rem 0;
+  color: var(--color-luxury-black);
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background-color: var(--color-rose-gold);
+  transition: width var(--transition-medium);
+}
+
+.nav-link:hover::after,
+.nav-item.active .nav-link::after {
+  width: 100%;
+}
+
+/* Hamburger mobile button */
+.hamburger {
+  display: none;
+  cursor: pointer;
+  z-index: 10001;
+  background: none;
+  border: none;
+}
+
+.hamburger-line {
+  display: block;
+  width: 25px;
+  height: 2px;
+  margin: 5px auto;
+  background-color: var(--color-luxury-black);
+  transition: all var(--transition-medium);
+}
+
+/* ==========================================
+   Premium Premium Buttons
+   ========================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.1rem 2.5rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border-radius: 0;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  z-index: 1;
+  transition: all var(--transition-medium);
+}
+
+.btn-primary {
+  background: var(--color-luxury-black);
+  color: var(--color-white);
+  border: 1px solid var(--color-luxury-black);
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: all 0.6s ease;
+  z-index: -1;
+}
+
+.btn-primary:hover::before {
+  left: 100%;
+}
+
+.btn-primary:hover {
+  background: transparent;
+  color: var(--color-luxury-black);
+  box-shadow: var(--shadow-premium);
+}
+
+.btn-secondary {
+  border: 1px solid var(--color-rose-gold);
+  color: var(--color-luxury-black);
+  background: transparent;
+}
+
+.btn-secondary:hover {
+  background: var(--color-rose-gold);
+  color: var(--color-white);
+  box-shadow: var(--shadow-premium);
+}
+
+.btn-glass {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: var(--color-white);
+}
+
+.btn-glass:hover {
+  background: var(--color-white);
+  color: var(--color-luxury-black);
+  border-color: var(--color-white);
+}
+
+/* ==========================================
+   Luxury Loading Screen
+   ========================================== */
+.loader-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--color-cream-light);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 999999;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.loader-wrapper.loaded {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader-logo {
+  font-family: var(--font-heading);
+  font-size: 3rem;
+  letter-spacing: 0.15em;
+  margin-bottom: 2rem;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUpReveal 1.2s forwards 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.loader-logo span {
+  color: var(--color-rose-gold);
+  font-style: italic;
+}
+
+.loader-bar {
+  width: 150px;
+  height: 1px;
+  background: rgba(26, 26, 26, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.loader-progress {
+  width: 0%;
+  height: 100%;
+  background: var(--color-rose-gold);
+  position: absolute;
+  top: 0;
+  left: 0;
+  animation: loaderProgressAnim 2s forwards cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@keyframes loaderProgressAnim {
+  0% { width: 0%; }
+  50% { width: 70%; }
+  100% { width: 100%; }
+}
+
+@keyframes fadeUpReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================
+   Before / After Slide Comparison (Custom)
+   ========================================== */
+.ba-slider {
+  position: relative;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  box-shadow: var(--shadow-premium);
+  border: 4px solid var(--color-white);
+}
+
+.ba-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  pointer-events: none;
+}
+
+.ba-before {
+  z-index: 1;
+}
+
+.ba-after {
+  z-index: 2;
+  width: 50%; /* JS will control this */
+  border-right: 2px solid var(--color-white);
+}
+
+.ba-label {
+  position: absolute;
+  bottom: 20px;
+  padding: 0.5rem 1rem;
+  background: rgba(26, 26, 26, 0.7);
+  backdrop-filter: blur(5px);
+  color: var(--color-white);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.ba-before .ba-label {
+  right: 20px;
+}
+
+.ba-after .ba-label {
+  left: 20px;
+}
+
+.ba-handle {
+  position: absolute;
+  top: 0;
+  left: 50%; /* JS will control this */
+  width: 40px;
+  height: 40px;
+  background: var(--color-white);
+  border: 2px solid var(--color-rose-gold);
+  border-radius: 50%;
+  transform: translate(-50%, calc(50% * 15)); /* Centered vertically on container */
+  z-index: 4;
+  cursor: ew-resize;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.ba-handle::before,
+.ba-handle::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+}
+
+.ba-handle::before {
+  border-right: 6px solid var(--color-rose-gold);
+  left: 8px;
+}
+
+.ba-handle::after {
+  border-left: 6px solid var(--color-rose-gold);
+  right: 8px;
+}
+
+/* ==========================================
+   Floating Widgets & Triggers
+   ========================================== */
+
+/* WhatsApp Button */
+.whatsapp-floating {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 60px;
+  height: 60px;
+  background: #25D366;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--color-white);
+  font-size: 1.8rem;
+  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.3);
+  z-index: 999;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.whatsapp-floating:hover {
+  transform: scale(1.1) rotate(10deg);
+}
+
+/* AI Chatbot Floating Trigger & Box */
+.chatbot-floating {
+  position: fixed;
+  bottom: 30px;
+  left: 30px;
+  width: 60px;
+  height: 60px;
+  background: var(--color-luxury-black);
+  border: 1px solid var(--color-rose-gold);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--color-rose-gold);
+  font-size: 1.5rem;
+  box-shadow: var(--shadow-premium);
+  z-index: 999;
+  cursor: pointer;
+  transition: transform 0.3s, background-color 0.3s;
+}
+
+.chatbot-floating:hover {
+  transform: translateY(-5px);
+  background: var(--color-rose-gold);
+  color: var(--color-white);
+}
+
+.chatbot-box {
+  position: fixed;
+  bottom: 110px;
+  left: 30px;
+  width: 360px;
+  height: 480px;
+  background: var(--color-cream-light);
+  border: 1px solid var(--color-rose-gold);
+  box-shadow: var(--shadow-premium);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  overflow: hidden;
+  transform: translateY(20px);
+  opacity: 0;
+  visibility: hidden;
+  transition: all var(--transition-medium);
+}
+
+.chatbot-box.active {
+  transform: translateY(0);
+  opacity: 1;
+  visibility: visible;
+}
+
+.chatbot-header {
+  background: var(--color-luxury-black);
+  color: var(--color-white);
+  padding: 1.2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--color-rose-gold);
+}
+
+.chatbot-header h3 {
+  font-size: 1.1rem;
+  font-family: var(--font-body);
+  font-weight: 500;
+  color: var(--color-rose-gold);
+}
+
+.chatbot-close {
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: color 0.2s;
+}
+
+.chatbot-close:hover {
+  color: var(--color-rose-gold);
+}
+
+.chatbot-messages {
+  flex: 1;
+  padding: 1.2rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background: var(--color-cream-dark);
+}
+
+.chat-msg {
+  max-width: 80%;
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.chat-msg.bot {
+  background: var(--color-white);
+  align-self: flex-start;
+  border-bottom-left-radius: 2px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+}
+
+.chat-msg.user {
+  background: var(--color-rose-gold);
+  color: var(--color-white);
+  align-self: flex-end;
+  border-bottom-right-radius: 2px;
+}
+
+.chatbot-input-area {
+  padding: 1rem;
+  background: var(--color-white);
+  border-top: 1px solid var(--color-glass-border);
+  display: flex;
+  gap: 0.5rem;
+}
+
+.chatbot-input {
+  flex: 1;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--color-nude-pink);
+  border-radius: 20px;
+  font-size: 0.85rem;
+  background: var(--color-cream-light);
+}
+
+.chatbot-send {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--color-luxury-black);
+  color: var(--color-rose-gold);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.chatbot-send:hover {
+  background: var(--color-rose-gold);
+  color: var(--color-white);
+}
+
+/* ==========================================
+   Newsletter & Popup Modules
+   ========================================== */
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(26, 26, 26, 0.7);
+  backdrop-filter: blur(10px);
+  z-index: 100000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: all var(--transition-medium);
+}
+
+.popup-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.popup-content {
+  width: 90%;
+  max-width: 550px;
+  background: var(--color-cream-light);
+  border: 1px solid var(--color-rose-gold);
+  padding: 4rem 3rem;
+  position: relative;
+  text-align: center;
+  box-shadow: var(--shadow-premium);
+  transform: scale(0.9);
+  transition: transform var(--transition-medium);
+}
+
+.popup-overlay.active .popup-content {
+  transform: scale(1);
+}
+
+.popup-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  color: var(--color-luxury-black);
+  transition: color 0.2s;
+}
+
+.popup-close:hover {
+  color: var(--color-rose-gold);
+}
+
+.popup-title {
+  font-size: 2.2rem;
+  margin-bottom: 1rem;
+}
+
+.popup-desc {
+  font-size: 0.95rem;
+  color: var(--color-gray-muted);
+  margin-bottom: 2rem;
+}
+
+.popup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.popup-input {
+  width: 100%;
+  padding: 1rem 1.5rem;
+  border: 1px solid var(--color-nude-pink);
+  background: var(--color-white);
+  font-size: 0.9rem;
+}
+
+.popup-input:focus {
+  border-color: var(--color-luxury-black);
+}
+
+/* ==========================================
+   Premium Large Footer Design
+   ========================================== */
+footer {
+  background: var(--color-luxury-black);
+  color: var(--color-white);
+  padding: 6rem 0 2rem 0;
+  border-top: 1px solid var(--color-rose-gold);
+  position: relative;
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 2fr 1.2fr 1.2fr 1.6fr;
+  gap: 4rem;
+  margin-bottom: 5rem;
+}
+
+.footer-info .footer-logo {
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  letter-spacing: 0.1em;
+  color: var(--color-white);
+  margin-bottom: 1.5rem;
+}
+
+.footer-info .footer-logo span {
+  color: var(--color-rose-gold);
+  font-style: italic;
+}
+
+.footer-desc {
+  font-size: 0.9rem;
+  color: #B3B3B3;
+  margin-bottom: 2rem;
+  line-height: 1.8;
+}
+
+.footer-socials {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.social-icon {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--color-white);
+  font-size: 0.9rem;
+  transition: all var(--transition-fast);
+}
+
+.social-icon:hover {
+  background: var(--color-rose-gold);
+  border-color: var(--color-rose-gold);
+  color: var(--color-luxury-black);
+  transform: translateY(-3px);
+}
+
+.footer-title {
+  font-size: 1.2rem;
+  color: var(--color-rose-gold);
+  margin-bottom: 2rem;
+  font-weight: 400;
+  position: relative;
+  display: inline-block;
+}
+
+.footer-title::after {
+  content: '';
+  position: absolute;
+  bottom: -0.5rem;
+  left: 0;
+  width: 30px;
+  height: 1px;
+  background-color: var(--color-rose-gold);
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.footer-link {
+  font-size: 0.9rem;
+  color: #B3B3B3;
+  transition: color var(--transition-fast), padding-left var(--transition-fast);
+}
+
+.footer-link:hover {
+  color: var(--color-rose-gold);
+  padding-left: 5px;
+}
+
+.footer-newsletter p {
+  font-size: 0.9rem;
+  color: #B3B3B3;
+  margin-bottom: 1.5rem;
+}
+
+.footer-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.footer-form-group {
+  display: flex;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  padding-bottom: 0.5rem;
+}
+
+.footer-input {
+  flex: 1;
+  color: var(--color-white);
+  font-size: 0.9rem;
+  padding: 0.5rem 0;
+}
+
+.footer-input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.footer-submit {
+  color: var(--color-rose-gold);
+  cursor: pointer;
+  padding: 0.5rem;
+  font-size: 1.1rem;
+  transition: transform var(--transition-fast);
+}
+
+.footer-submit:hover {
+  transform: translateX(3px);
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  color: #8C8C8C;
+}
+
+.footer-bottom-links {
+  display: flex;
+  gap: 2rem;
+}
+
+/* ==========================================
+   Common Pages Inner Hero Banner
+   ========================================== */
+.inner-hero {
+  height: 400px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 0;
+}
+
+.inner-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(26, 26, 26, 0.5); /* dark mask */
+  z-index: 1;
+}
+
+.inner-hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: var(--color-white);
+}
+
+.inner-hero-title {
+  font-size: 3.5rem;
+  margin-bottom: 1rem;
+  color: var(--color-white);
+  letter-spacing: 0.05em;
+}
+
+.breadcrumbs {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--color-rose-gold);
+}
+
+.breadcrumbs a {
+  color: var(--color-white);
+  opacity: 0.8;
+}
+
+.breadcrumbs span {
+  margin: 0 0.5rem;
+}

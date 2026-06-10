@@ -1,0 +1,231 @@
+/* 
+================================================================
+LUXURY MAKEUP BRAND WEBSITE — RESPONSIVE OVERRIDES
+================================================================
+*/
+
+/* --- 4K Screens & Ultra Wide Viewports (Min-width: 2560px) --- */
+@media screen and (min-width: 2560px) {
+  :root {
+    font-size: 24px; /* Scaled base size for readable proportions */
+  }
+  
+  .container {
+    max-width: 2200px;
+    padding: 0 8rem;
+  }
+  
+  .section-padding {
+    padding: 12rem 0;
+  }
+}
+
+/* --- Standard Desktops / Laptops (Max-width: 1440px) --- */
+@media screen and (max-width: 1440px) {
+  .container {
+    padding: 0 3rem;
+  }
+}
+
+/* --- Small Laptops & Landscape Tablets (Max-width: 1024px) --- */
+@media screen and (max-width: 1024px) {
+  :root {
+    font-size: 15px;
+  }
+  
+  .container {
+    padding: 0 2rem;
+  }
+  
+  .section-padding {
+    padding: 6rem 0;
+  }
+  
+  .section-title {
+    font-size: 2.6rem;
+  }
+  
+  .nav-menu {
+    gap: 2rem;
+  }
+  
+  /* Footer adjustments */
+  .footer-top {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+}
+
+/* --- Portrait Tablets (Max-width: 768px) --- */
+@media screen and (max-width: 768px) {
+  :root {
+    font-size: 14px;
+  }
+  
+  .section-padding {
+    padding: 5rem 0;
+  }
+  
+  .section-header {
+    margin-bottom: 3.5rem;
+  }
+  
+  .section-title {
+    font-size: 2.2rem;
+  }
+  
+  /* Mobile menu burger display */
+  .hamburger {
+    display: block;
+  }
+  
+  .nav-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 320px;
+    height: 100vh;
+    background: var(--color-cream-light);
+    border-left: 1px solid var(--color-rose-gold);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2.5rem;
+    transition: right var(--transition-medium);
+    z-index: 10000;
+    box-shadow: -10px 0 30px rgba(0,0,0,0.05);
+  }
+  
+  .nav-menu.active {
+    right: 0;
+  }
+  
+  /* Burger icon transforms */
+  .hamburger.active .hamburger-line:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+  
+  .hamburger.active .hamburger-line:nth-child(2) {
+    opacity: 0;
+  }
+  
+  .hamburger.active .hamburger-line:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+  
+  /* Statistics sections layout stack */
+  .stats-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 2rem !important;
+  }
+  
+  /* Before / After Slider container scaling */
+  .ba-slider {
+    aspect-ratio: 1 / 1; /* Squarer ratio on tablets and mobiles */
+  }
+  
+  /* Inner heroes */
+  .inner-hero {
+    height: 300px;
+  }
+  
+  .inner-hero-title {
+    font-size: 2.6rem;
+  }
+}
+
+/* --- Mobile Phones (Max-width: 480px) --- */
+@media screen and (max-width: 480px) {
+  :root {
+    font-size: 13px;
+  }
+  
+  .container {
+    padding: 0 1.5rem;
+  }
+  
+  .section-padding {
+    padding: 4rem 0;
+  }
+  
+  .section-title {
+    font-size: 1.8rem;
+  }
+  
+  .nav-container {
+    padding: 0 1.5rem;
+    height: 80px;
+  }
+  
+  header.scrolled .nav-container {
+    height: 70px;
+  }
+  
+  /* Hero buttons stacking */
+  .hero-buttons {
+    flex-direction: column;
+    width: 100%;
+    gap: 1rem !important;
+  }
+  
+  .hero-buttons .btn {
+    width: 100%;
+  }
+  
+  /* Statistics layout stack to single col */
+  .stats-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.5rem !important;
+  }
+  
+  /* Footer stack to single column */
+  .footer-top {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  
+  .footer-bottom {
+    flex-direction: column;
+    gap: 1.5rem;
+    text-align: center;
+  }
+  
+  .footer-bottom-links {
+    justify-content: center;
+    width: 100%;
+  }
+  
+  /* Chatbot box resizing for mobile screens */
+  .chatbot-box {
+    left: 15px;
+    right: 15px;
+    width: calc(100% - 30px);
+    bottom: 95px;
+  }
+  
+  /* Popups scaling */
+  .popup-content {
+    padding: 3rem 1.5rem;
+  }
+  
+  .popup-title {
+    font-size: 1.8rem;
+  }
+  
+  /* Floating CTA layouts */
+  .whatsapp-floating {
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    font-size: 1.5rem;
+  }
+  
+  .chatbot-floating {
+    bottom: 20px;
+    left: 20px;
+    width: 50px;
+    height: 50px;
+    font-size: 1.3rem;
+  }
+}

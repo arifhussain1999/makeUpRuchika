@@ -1,0 +1,5 @@
+# Robots.txt for Makeup by Ruchika
+User-agent: *
+Allow: /
+
+Sitemap: https://makeupbyruchika.com/sitemap.xml
